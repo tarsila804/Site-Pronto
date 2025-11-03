@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinos - Bicamecte</title>
+    <style>
+        :root {
+            --primary-color: #FF6600;
+            --dark-color: #333333;
+            --light-color: #f4f4f4;
+            --gray-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .muscle-groups {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--dark-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .muscle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .muscle-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .muscle-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .muscle-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .muscle-header h3 {
+            font-size: 20px;
+        }
+
+        .exercises-list {
+            padding: 20px;
+        }
+
+        .exercise {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray-color);
+        }
+
+        .exercise:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .exercise h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .exercise-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .sets,
+        .rest {
+            background-color: var(--gray-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 15px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .muscle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>BICAMECTE</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="avaliacao.html" class="nav-link text-orange-500 font-semibold transition">Avaliação
+                                Física</a></li>
+                        <li><a href="treinos.html" style="color: var(--primary-color);">Treinos</a></li>
+                        <li><a href="./index.html">Planos</a></li>
+                        <li><a href="./index.html">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Programa de Treinos Bicamecte</h2>
+            <p>Confira nossos treinos especializados para cada grupo muscular, com séries, repetições e tempo de
+                descanso otimizados para seus objetivos.</p>
+        </div>
+    </section>
+
+    <section class="muscle-groups">
+        <div class="container">
+            <div class="section-title">
+                <h2>Grupos Musculares</h2>
+            </div>
+
+            <div class="muscle-grid">
+                <!-- Peito -->
+                <div class="muscle-card">
+                    <div class="muscle-header">
+                        <h3>Peito</h3>
+                    </div>
+                    <div class="exercises-list">
+                        <div class="exercise">
+                            <h4>Supino reto com barra solta</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 60-90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Voador frontal na máquina</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Apoio sobre o solo</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x até a falha</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Supino inclinado máquina</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 60-90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Supino inclinado barra solta</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 60-90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Crucifixo reto com halteres</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Crucifixo inclinado com halteres</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Bench press com elástico</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 12-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Costas -->
+                <div class="muscle-card">
+                    <div class="muscle-header">
+                        <h3>Costas</h3>
+                    </div>
+                    <div class="exercises-list">
+                        <div class="exercise">
+                            <h4>Barra fixa (pronada, supinada, neutra)</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x até a falha</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Pull-up / Chin-up</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x até a falha</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Pulldown (frente, atrás, pegadas variadas)</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 60-90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Pull-over com halter ou polia</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Remada curvada com barra</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Remada unilateral com halter</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Remada baixa na polia</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 60-90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Remada cavalinho (T-bar row)</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ombros -->
+                <div class="muscle-card">
+                    <div class="muscle-header">
+                        <h3>Ombros</h3>
+                    </div>
+                    <div class="exercises-list">
+                        <div class="exercise">
+                            <h4>Desenvolvimento militar</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Elevação lateral com halteres</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 12-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Elevação frontal</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Elevação posterior</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 12-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Face pull</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 15-20 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Remada alta</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bíceps -->
+                <div class="muscle-card">
+                    <div class="muscle-header">
+                        <h3>Bíceps</h3>
+                    </div>
+                    <div class="exercises-list">
+                        <div class="exercise">
+                            <h4>Rosca direta com barra</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Rosca alternada com halteres</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Rosca martelo</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Rosca concentrada</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Rosca Scott</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Rosca 21</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 21 reps</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tríceps -->
+                <div class="muscle-card">
+                    <div class="muscle-header">
+                        <h3>Tríceps</h3>
+                    </div>
+                    <div class="exercises-list">
+                        <div class="exercise">
+                            <h4>Tríceps testa (skull crusher)</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Tríceps corda na polia</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 12-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Tríceps francês</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Mergulho entre bancos</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x até a falha</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Paralelas (dips)</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x até a falha</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Flexão diamante</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x até a falha</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pernas -->
+                <div class="muscle-card">
+                    <div class="muscle-header">
+                        <h3>Pernas</h3>
+                    </div>
+                    <div class="exercises-list">
+                        <div class="exercise">
+                            <h4>Agachamento livre</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 6-10 reps</span>
+                                <span class="rest">Descanso: 90-120s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Leg Press 45°</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Cadeira extensora</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 12-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Mesa flexora</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 12-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Agachamento búlgaro</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Stiff (levantamento romeno)</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 8-12 reps</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Glúteos -->
+                <div class="muscle-card">
+                    <div class="muscle-header">
+                        <h3>Glúteos</h3>
+                    </div>
+                    <div class="exercises-list">
+                        <div class="exercise">
+                            <h4>Hip Thrust com barra</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Elevação pélvica (Glute Bridge)</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Agachamento búlgaro</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Levantamento terra romeno (RDL)</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 10-12 reps</span>
+                                <span class="rest">Descanso: 90s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Cadeira abdutora</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 20 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Kickback na polia</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 12-15 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panturrilhas -->
+                <div class="muscle-card">
+                    <div class="muscle-header">
+                        <h3>Panturrilhas</h3>
+                    </div>
+                    <div class="exercises-list">
+                        <div class="exercise">
+                            <h4>Elevação de panturrilha em pé</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 15-20 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Elevação de panturrilha sentado</h4>
+                            <div class="exercise-details">
+                                <span class="sets">4 séries x 15-20 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Elevação de panturrilha no Leg Press</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 15-20 reps</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                        <div class="exercise">
+                            <h4>Pular corda</h4>
+                            <div class="exercise-details">
+                                <span class="sets">3 séries x 1-2 min</span>
+                                <span class="rest">Descanso: 60s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">BICAMECTE</div>
+                <div class="footer-links">
+                    <a href="index.html">Início</a>
+                    <a href="treinos.html">Treinos</a>
+                    <a href="planos.html">Planos</a>
+                    <a href="contato.html">Contato</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2025 Bicamecte Academia. Todos os direitos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

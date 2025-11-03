@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação Física - Bicamecte</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .logo {
+            font-weight: 900;
+            font-size: 3.5rem;
+        }
+        .logo-b {
+            color: white;
+            background: #FF6B00;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);
+        }
+        .nav-link:hover {
+            color: #FF6B00 !important;
+        }
+        .process-step {
+            position: relative;
+            padding-left: 40px;
+        }
+        .process-step:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #FF6B00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .process-step:nth-child(1):before { content: "1"; }
+        .process-step:nth-child(2):before { content: "2"; }
+        .process-step:nth-child(3):before { content: "3"; }
+        .process-step:nth-child(4):before { content: "4"; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="logo-b">B</div>
+                <h1 class="logo text-4xl font-bold text-gray-800">ICAMECTE</h1>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-orange-500 font-semibold transition">Home</a>
+                <a href="avaliacao.html" class="nav-link text-orange-500 font-semibold transition">Avaliação Física</a>
+                <a href="index.html#planos" class="nav-link text-gray-700 hover:text-orange-500 font-semibold transition">Planos</a>
+                <a href="index.html#contato" class="nav-link text-gray-700 hover:text-orange-500 font-semibold transition">Contato</a>
+            </div>
+            <button class="md:hidden">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white">
+        <div class="container mx-auto px-6 py-20 md:py-28 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6" data-aos="fade-up">AVALIAÇÃO FÍSICA COMPLETA</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">O primeiro passo para alcançar seus objetivos com segurança e eficiência.</p>
+            <a href="#agendar" class="bg-white text-orange-500 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition inline-block" data-aos="fade-up" data-aos-delay="200">AGENDAR AVALIAÇÃO</a>
+        </div>
+    </section>
+
+    <!-- O que é -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <img src="./ee09e78d-bdcf-4f4c-8d68-235ab82d75f6.jpeg" alt="Avaliação Física" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">O QUE É UMA AVALIAÇÃO FÍSICA?</h2>
+                    <p class="text-lg mb-6">A avaliação física é um processo essencial para quem deseja começar ou otimizar sua rotina de exercícios. Através dela, nossos profissionais conseguem identificar suas necessidades específicas, limitações e potencialidades.</p>
+                    <p class="text-lg">Com os dados coletados, criamos um plano de treino personalizado que respeita seu biotipo, condicionamento atual e objetivos, garantindo resultados mais rápidos e seguros.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como é feito -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">COMO É FEITA NOSSA AVALIAÇÃO?</h2>
+            <div class="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+                <div class="process-step" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-3">Anamnese</h3>
+                    <p class="text-gray-600">Entrevista detalhada sobre seu histórico de saúde, hábitos e objetivos.</p>
+                </div>
+                <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-xl font-bold mb-3">Medidas Antropométricas</h3>
+                    <p class="text-gray-600">Aferição de peso, altura, circunferências e dobras cutâneas.</p>
+                </div>
+                <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-xl font-bold mb-3">Testes Físicos</h3>
+                    <p class="text-gray-600">Avaliação de capacidade cardiorrespiratória, flexibilidade e força.</p>
+                </div>
+                <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-xl font-bold mb-3">Análise Postural</h3>
+                    <p class="text-gray-600">Identificação de desvios posturais que podem afetar seu treino.</p>
+                </div>
+            </div>
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <p class="text-xl mb-6">A avaliação dura aproximadamente 60 minutos e é realizada por nossos educadores físicos especializados.</p>
+                <a href="#agendar" class="bg-orange-500 text-white px-8 py-3 rounded-full font-bold hover:bg-orange-600 transition inline-block">AGENDAR AGORA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">BENEFÍCIOS DA AVALIAÇÃO FÍSICA</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-100 p-6 rounded-lg" data-aos="zoom-in">
+                    <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i data-feather="target" class="text-orange-500 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center">Treino Personalizado</h3>
+                    <p class="text-gray-600 text-center">Exercícios adaptados às suas características físicas e objetivos.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i data-feather="shield" class="text-orange-500 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center">Prevenção de Lesões</h3>
+                    <p class="text-gray-600 text-center">Identificação de possíveis riscos antes de começar a treinar.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i data-feather="trending-up" class="text-orange-500 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center">Monitoramento de Resultados</h3>
+                    <p class="text-gray-600 text-center">Comparação periódica para avaliar sua evolução.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agendamento -->
+    <section id="agendar" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="bg-white p-8 md:p-12 rounded-xl shadow-lg">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">AGENDE SUA AVALIAÇÃO</h2>
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nome" class="block mb-2 font-medium">Nome Completo</label>
+                            <input type="text" id="nome" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label for="telefone" class="block mb-2 font-medium">Telefone</label>
+                            <input type="tel" id="telefone" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block mb-2 font-medium">E-mail</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label for="data" class="block mb-2 font-medium">Data Desejada</label>
+                            <input type="date" id="data" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="objetivo" class="block mb-2 font-medium">Qual seu principal objetivo?</label>
+                        <select id="objetivo" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">Selecione...</option>
+                            <option value="emagrecimento">Emagrecimento</option>
+                            <option value="hipertrofia">Ganho de Massa Muscular</option>
+                            <option value="condicionamento">Melhorar Condicionamento</option>
+                            <option value="saude">Melhorar Saúde Geral</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="observacoes" class="block mb-2 font-medium">Observações</label>
+                        <textarea id="observacoes" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-orange-500 text-white px-8 py-3 rounded-full font-bold hover:bg-orange-600 transition">CONFIRMAR AGENDAMENTO</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6">AINDA COM DÚVIDAS?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Entre em contato conosco para mais informações sobre nossa avaliação física.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="tel:+5511987654321" class="flex items-center bg-gray-100 px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition">
+                    <i data-feather="phone" class="mr-2 text-orange-500"></i> (31) 98765-4321
+                </a>
+                <a href="mailto:contato@bicamecte.com.br" class="flex items-center bg-gray-100 px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition">
+                    <i data-feather="mail" class="mr-2 text-orange-500"></i> instagram @bicamecte
+                </a>
+                <a href="index.html#contato" class="flex items-center bg-orange-500 text-white px-6 py-3 rounded-full font-medium hover:bg-orange-600 transition">
+                    <i data-feather="message-square" class="mr-2"></i> Formulário de Contato
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <div class="logo-b">B</div>
+                    <h1 class="logo text-3xl font-bold">ICAMECTE</h1>
+                </div>
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="hover:text-orange-500 transition"><i data-feather="facebook"></i></a>
+                    <a href="#" class="hover:text-orange-500 transition"><i data-feather="instagram"></i></a>
+                    <a href="#" class="hover:text-orange-500 transition"><i data-feather="twitter"></i></a>
+                    <a href="#" class="hover:text-orange-500 transition"><i data-feather="youtube"></i></a>
+                </div>
+                <div class="text-center md:text-right">
+                    <p>&copy; 2025 Bicamecte. Todos os direitos reservados.</p>
+                    <p class="text-gray-400">Desenvolvido com <i data-feather="heart" class="text-red-500 w-4 h-4 inline"></i> para sua saúde</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init();
+        feather.replace();
+    </script>
+</body>
+</html>
